@@ -1,0 +1,505 @@
+/* 1. CONFIGURATION GÉNÉRALE */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* 2. BARRE DE NAVIGATION */
+header {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+/* 3. SECTION ACCUEIL (HERO) */
+.hero {
+    height: 100vh;
+    /* Remplacer images/hero-tech.jpg par votre fichier image */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                url('images/hero-tech.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+.hero p { font-size: 1.4rem; margin-bottom: 30px; }
+
+.btn {
+    background: #007bff;
+    color: white;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover { background: #0056b3; }
+
+/* 4. SECTIONS SERVICES */
+.services-detail {
+    padding: 120px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.container h2 {
+    color: #007bff;
+    font-size: 2.2rem;
+    border-bottom: 3px solid #007bff;
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+.content-box {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.gray-bg { background-color: #f9f9f9; }
+
+.content-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.content-box ul li {
+    margin-bottom: 18px;
+    padding-left: 35px;
+    position: relative;
+    font-size: 1.1rem;
+}
+
+.content-box ul li::before {
+    content: "✔";
+    color: #007bff;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* 5. FOOTER */
+footer {
+    background: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.contact-info { margin: 30px 0; font-size: 1.2rem; }
+.copyright { font-size: 0.9rem; opacity: 0.6; margin-top: 40px; }
+/* --- ADAPTATION MOBILE (RESPONSIVE) --- */
+@media (max-width: 768px) {
+    
+    /* On réduit la taille du texte d'accueil */
+    .hero h1 {
+        font-size: 2.2rem;
+        padding: 0 10px;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    /* Le menu passe en colonne ou se simplifie */
+    nav {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    nav ul {
+        padding: 0;
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li {
+        margin: 5px 10px;
+    }
+
+    /* Les boîtes de services prennent toute la largeur */
+    .content-box {
+        padding: 20px;
+        margin: 0 10px;
+    }
+
+    .container h2 {
+        font-size: 1.6rem;
+    }
+
+    /* On désactive l'effet parallaxe sur mobile pour plus de fluidité */
+    .hero {
+        background-attachment: scroll;
+    }
+}
+/* --- STYLE DU MENU BURGER --- */
+.menu-toggle {
+    display: none; /* Caché sur ordinateur */
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex; /* Visible uniquement sur mobile */
+    }
+
+    .nav-list {
+        display: none; /* Cache la liste par défaut sur mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #1a1a1a;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    .nav-list.active {
+        display: flex; /* S'affiche quand on clique */
+    }
+
+    nav {
+        justify-content: space-between;
+        padding: 10px 20px;
+    }
+}
+/* --- BOUTON WHATSAPP FLOTTANT --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.whatsapp-float a {
+    display: flex;
+    align-items: center;
+    background-color: #25d366;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float a:hover {
+    transform: scale(1.1);
+    background-color: #128c7e;
+}
+
+.whatsapp-float img {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+/* Cacher le texte sur les tout petits écrans pour ne garder que l'icône */
+@media (max-width: 480px) {
+    .whatsapp-float span {
+        display: none;
+    }
+    .whatsapp-float a {
+        padding: 10px;
+    }
+    .whatsapp-float img {
+        margin-right: 0;
+    }
+}
+/* --- STYLE FAQ --- */
+.faq-section {
+    padding: 60px 20px;
+    background: #f9f9f9;
+}
+
+.faq-item {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #333;
+}
+
+.faq-question::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: #007bff;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: white;
+}
+
+.faq-answer p {
+    padding: 0 20px 20px 20px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Classe active pour l'animation JS */
+.faq-item.active .faq-answer {
+    max-height: 200px;
+}
+
+.faq-item.active .faq-question::after {
+    content: '-';
+}
+/* --- SECTION PARTENAIRES --- */
+.partners-section {
+    padding: 40px 20px;
+    background-color: #fff;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+
+.partners-subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.partners-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    opacity: 0.7;
+}
+
+.partner-logo img {
+    height: 40px; /* Ajustez la taille selon vos logos */
+    filter: grayscale(100%);
+    transition: all 0.3s ease;
+}
+
+.partner-logo img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .partners-grid {
+        gap: 20px;
+    }
+    .partner-logo img {
+        height: 30px;
+    }
+}
+.partner-logo img {
+    height: 40px; /* Force tous les logos à avoir la même hauteur */
+    width: auto;  /* Garde les proportions pour ne pas déformer le logo */
+    margin: 10px 20px;
+    object-fit: contain;
+}
+/* Style des boîtes de partenaires */
+.partners-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 30px 0;
+}
+
+.partner-box {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    cursor: default;
+    border: 1px solid #eee;
+}
+
+/* Couleurs spécifiques aux marques */
+.hikvision { color: #EE3124; border-bottom: 3px solid #EE3124; }
+.dahua { color: #E30613; font-style: italic; border-bottom: 3px solid #E30613; text-transform: lowercase; }
+.cisco { color: #00BCEB; font-weight: bold; border-bottom: 3px solid #00BCEB; }
+.tplink { color: #4ACBD6; text-transform: lowercase; font-weight: bold; border-bottom: 3px solid #4ACBD6; }
+
+.partner-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.contact-section {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.info-item i {
+    color: #007bff;
+    font-size: 1.5rem;
+}
+
+.contact-btns {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.whatsapp-btn { background-color: #25D366; color: white; border: none; }
+.call-btn { background-color: #007bff; color: white; border: none; }
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Style pour le logo principal de la section --- */
+.main-logo {
+    text-align: center; /* Centre le logo horizontalement */
+    margin-bottom: 20px; /* Ajoute de l'espace en dessous, avant le sous-titre */
+}
+
+.main-logo img {
+    max-height: 100px; /* Ajustez cette valeur pour contrôler la hauteur du logo */
+    width: auto;       /* Conserve les proportions de l'image */
+}
+/* Style pour le bouton flottant TikTok */
+.tiktok-float {
+    position: fixed;
+    bottom: 90px; /* Placé juste au-dessus du bouton WhatsApp si tu en as un */
+    right: 20px;
+    background-color: #000000;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    border: 2px solid #ff0050; /* Couleur rose TikTok */
+}
+
+.tiktok-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00f2ea; /* Lueur bleu TikTok au survol */
+}
+
+/* Si tu n'as pas encore chargé FontAwesome pour l'icône */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+.tiktok-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #000; /* Noir TikTok */
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #ff0050; /* Bordure rose TikTok */
+    transition: 0.3s;
+}
+
+.tiktok-btn:hover {
+    box-shadow: 0 0 10px #00f2ea; /* Lueur bleue au survol */
+    transform: translateY(-3px);
+}
+
+.tiktok-btn i {
+    font-size: 1.2rem;
+}
